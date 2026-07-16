@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Button, Toast } from 'flowbite-react';
 import { HiInformationCircle, HiX } from 'react-icons/hi'; // Agregamos el icono de cerrar "HiX"
 
+
 export default function BotonToast() {
     const [showToast, setShowToast] = useState<boolean>(false);
 
