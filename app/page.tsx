@@ -9,6 +9,10 @@ import CambiadorImg from '@/components/CambiadorImg';
 import BotonToast from '@/components/BotonToast';
 import BotonFondo from '@/components/BotonFondo';
 import { Alert } from 'flowbite-react';
+import BotonModal from '@/components/BotonModal';
+import MiCarousel from '@/components/MiCarousel';
+
+
 
 
 export default function Home() {
@@ -20,13 +24,6 @@ export default function Home() {
 
   return (
     <main className={`min-h-screen p-10 flex flex-col items-center justify-center gap-6 text-white transition-all duration-300 ${fondo}`}>
-
-      {/* Componente de librería de la Práctica 3 */}
-      <div className="w-80">
-        <Alert color="info" rounded>
-          <span className="font-medium">¡Librería Lista!</span> Probando componentes de Flowbite en la Práctica 3.
-        </Alert>
-      </div>
 
       {/* --- PRÁCTICA 1 --- */}
       <Titulo
@@ -53,18 +50,26 @@ export default function Home() {
       <hr className="w-full max-w-md border-slate-700 my-2" />
 
       <h1 className="text-3xl font-bold text-slate-400 mb-2">
-        Prácticas #2 y #3 - Estado y UI
+        Práctica #2
       </h1>
 
       {/* --- PRÁCTICA 2 --- */}
       <Contador />
       <CambiadorImg />
 
-      {/* --- PRÁCTICA 3 --- */}
-      <BotonToast />
-
       {/* Control del ambiente general */}
       <BotonFondo fondo={fondo} alternarFondo={alternarFondo} />
+
+      <hr className="w-full max-w-md border-slate-700 my-2" />
+
+      <h1 className="text-3xl font-bold text-slate-400 mb-2">
+        Práctica #3
+      </h1>
+
+      {/* --- PRÁCTICA 3 --- */}
+      <BotonToast />
+      <BotonModal />
+      <MiCarousel />
 
     </main>
   );
