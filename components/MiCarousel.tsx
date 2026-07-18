@@ -51,7 +51,7 @@ export default function MiCarousel() {
                 </button>
             </div>
 
-            {/* Indicadores (puntitos) */}
+            {/* Indicadores */}
             <div className="flex gap-2">
                 {imagenes.map((_, i) => (
                     <button

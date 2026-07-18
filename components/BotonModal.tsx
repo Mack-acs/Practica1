@@ -12,15 +12,14 @@ export default function BotonModal() {
             <h3 className="text-lg font-semibold text-slate-300">Modal de Confirmación</h3>
 
             <Button
-                color="failure"
+                color="white"
                 onClick={() => setOpenModal(true)}
                 className="w-full font-bold active:scale-95 transition-all"
             >
                 Abrir Modal
             </Button>
 
-            <Modal show={openModal} size="md" onClose={() => setOpenModal(false)} popup>
-                <ModalHeader />
+            <Modal show={openModal} size="md" popup>
                 <ModalBody>
                     <div className="text-center">
                         <HiOutlineExclamationCircle className="mx-auto mb-4 h-14 w-14 text-slate-400" />
@@ -28,7 +27,7 @@ export default function BotonModal() {
                             ¿Estás segura de que quieres continuar con esta acción?
                         </h3>
                         <div className="flex justify-center gap-4">
-                            <Button color="failure" onClick={() => setOpenModal(false)}>
+                            <Button color="white" onClick={() => setOpenModal(false)}>
                                 Sí, continuar
                             </Button>
                             <Button color="gray" onClick={() => setOpenModal(false)}>

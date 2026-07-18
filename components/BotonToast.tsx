@@ -21,7 +21,7 @@ export default function BotonToast() {
             </Button>
 
             {showToast && (
-                <div className="fixed bottom-5 right-5 z-50 animate-fade-in">
+                <div className="fixed bottom-150 right-5 z-50 animate-fade-in">
                     <Toast>
                         <div className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-cyan-100 text-cyan-500 dark:bg-cyan-900 dark:text-cyan-300">
                             <HiInformationCircle className="h-5 w-5" />
@@ -31,7 +31,7 @@ export default function BotonToast() {
                             ¡Éxito! Toast de la Práctica 3 activo.
                         </div>
 
-                        {/* Creamos nuestro propio botón de cerrar manual que nunca va a fallar */}
+                        {/* Creamos nuestro propio botón de cerrar manual */}
                         <button
                             onClick={() => setShowToast(false)}
                             className="ml-auto -mx-1.5 -my-1.5 bg-transparent text-slate-400 hover:text-slate-900 rounded-lg p-1.5 hover:bg-slate-100 inline-flex h-8 w-8 dark:hover:text-white dark:hover:bg-slate-700 transition-colors"

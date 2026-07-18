@@ -12,9 +12,6 @@ import { Alert } from 'flowbite-react';
 import BotonModal from '@/components/BotonModal';
 import MiCarousel from '@/components/MiCarousel';
 
-
-
-
 export default function Home() {
   const [fondo, setFondo] = useState<string>('bg-slate-900');
 
