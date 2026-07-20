@@ -12,6 +12,7 @@ import { Alert } from 'flowbite-react';
 import BotonModal from '@/components/BotonModal';
 import MiCarousel from '@/components/MiCarousel';
 import TablaTecnologias from '@/components/TablaTecnologia';
+import FormularioRegistro from '@/components/FormularioRegistro';
 
 export default function Home() {
   const [fondo, setFondo] = useState<string>('bg-slate-900');
@@ -54,8 +55,6 @@ export default function Home() {
       {/* --- PRÁCTICA 2 --- */}
       <Contador />
       <CambiadorImg />
-
-      {/* Control del ambiente general */}
       <BotonFondo fondo={fondo} alternarFondo={alternarFondo} />
 
       <hr className="w-full max-w-md border-slate-700 my-2" />
@@ -77,6 +76,21 @@ export default function Home() {
 
       {/* --- PRÁCTICA 4 --- */}
       <TablaTecnologias />
+
+      <hr className="w-full max-w-md border-slate-700 my-2" />
+
+      <h1 className="text-3xl font-bold text-slate-400 mb-2">
+        Práctica #5
+      </h1>
+      <h3 className="text-lg font-semibold text-slate-300 mb-4 text-center">
+        Fomulario Tipos de Campos
+      </h3>
+
+      {/* --- PRÁCTICA 5 --- */}
+
+      <div className="w-full max-w-lg">
+        <FormularioRegistro />
+      </div>
 
     </main>
   );
