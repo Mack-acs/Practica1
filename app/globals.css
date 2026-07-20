@@ -1,5 +1,8 @@
+@layer bootstrap, theme, base, components, utilities;
+
+/*@import "bootstrap/dist/css/bootstrap.min.css" layer(bootstrap);*/
 @import "tailwindcss";
-@import "flowbite-react/plugin/tailwindcss";
+@plugin "flowbite-react/plugin/tailwindcss";
 @source "../.flowbite-react/class-list.json";
 
 :root {

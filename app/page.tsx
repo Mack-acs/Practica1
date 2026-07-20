@@ -11,6 +11,7 @@ import BotonFondo from '@/components/BotonFondo';
 import { Alert } from 'flowbite-react';
 import BotonModal from '@/components/BotonModal';
 import MiCarousel from '@/components/MiCarousel';
+import TablaTecnologias from '@/components/TablaTecnologia';
 
 export default function Home() {
   const [fondo, setFondo] = useState<string>('bg-slate-900');
@@ -67,6 +68,15 @@ export default function Home() {
       <BotonToast />
       <BotonModal />
       <MiCarousel />
+
+      <hr className="w-full max-w-md border-slate-700 my-2" />
+
+      <h1 className="text-3xl font-bold text-slate-400 mb-2">
+        Práctica #4
+      </h1>
+
+      {/* --- PRÁCTICA 4 --- */}
+      <TablaTecnologias />
 
     </main>
   );

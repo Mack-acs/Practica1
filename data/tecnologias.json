@@ -1,0 +1,142 @@
+[
+    {
+        "id": 1,
+        "nombre": "React",
+        "descripcion": "Librería para construir interfaces de usuario",
+        "icono": "react",
+        "imagen": "https://skillicons.dev/icons?i=react"
+    },
+    {
+        "id": 2,
+        "nombre": "Next.js",
+        "descripcion": "Framework de React para aplicaciones web full-stack",
+        "icono": "nextjs",
+        "imagen": "https://skillicons.dev/icons?i=nextjs"
+    },
+    {
+        "id": 3,
+        "nombre": "TypeScript",
+        "descripcion": "Superset de JavaScript con tipado estático",
+        "icono": "typescript",
+        "imagen": "https://skillicons.dev/icons?i=ts"
+    },
+    {
+        "id": 4,
+        "nombre": "JavaScript",
+        "descripcion": "Lenguaje de programación para la web",
+        "icono": "javascript",
+        "imagen": "https://skillicons.dev/icons?i=js"
+    },
+    {
+        "id": 5,
+        "nombre": "Node.js",
+        "descripcion": "Entorno de ejecución de JavaScript en el servidor",
+        "icono": "nodejs",
+        "imagen": "https://skillicons.dev/icons?i=nodejs"
+    },
+    {
+        "id": 6,
+        "nombre": "Python",
+        "descripcion": "Lenguaje de programación versátil y legible",
+        "icono": "python",
+        "imagen": "https://skillicons.dev/icons?i=py"
+    },
+    {
+        "id": 7,
+        "nombre": "Django",
+        "descripcion": "Framework web de alto nivel escrito en Python",
+        "icono": "django",
+        "imagen": "https://skillicons.dev/icons?i=django"
+    },
+    {
+        "id": 8,
+        "nombre": "Laravel",
+        "descripcion": "Framework PHP para desarrollo web elegante",
+        "icono": "laravel",
+        "imagen": "https://skillicons.dev/icons?i=laravel"
+    },
+    {
+        "id": 9,
+        "nombre": "PHP",
+        "descripcion": "Lenguaje de scripting del lado del servidor",
+        "icono": "php",
+        "imagen": "https://skillicons.dev/icons?i=php"
+    },
+    {
+        "id": 10,
+        "nombre": "MySQL",
+        "descripcion": "Sistema de gestión de bases de datos relacional",
+        "icono": "mysql",
+        "imagen": "https://skillicons.dev/icons?i=mysql"
+    },
+    {
+        "id": 11,
+        "nombre": "PostgreSQL",
+        "descripcion": "Base de datos relacional de código abierto",
+        "icono": "postgresql",
+        "imagen": "https://skillicons.dev/icons?i=postgres"
+    },
+    {
+        "id": 12,
+        "nombre": "MongoDB",
+        "descripcion": "Base de datos NoSQL orientada a documentos",
+        "icono": "mongodb",
+        "imagen": "https://skillicons.dev/icons?i=mongodb"
+    },
+    {
+        "id": 13,
+        "nombre": "Docker",
+        "descripcion": "Plataforma para contenedores de aplicaciones",
+        "icono": "docker",
+        "imagen": "https://skillicons.dev/icons?i=docker"
+    },
+    {
+        "id": 14,
+        "nombre": "Git",
+        "descripcion": "Sistema de control de versiones distribuido",
+        "icono": "git",
+        "imagen": "https://skillicons.dev/icons?i=git"
+    },
+    {
+        "id": 15,
+        "nombre": "GitHub",
+        "descripcion": "Plataforma de alojamiento de repositorios de código",
+        "icono": "github",
+        "imagen": "https://skillicons.dev/icons?i=github"
+    },
+    {
+        "id": 16,
+        "nombre": "Tailwind CSS",
+        "descripcion": "Framework de CSS basado en utilidades",
+        "icono": "tailwind",
+        "imagen": "https://skillicons.dev/icons?i=tailwind"
+    },
+    {
+        "id": 17,
+        "nombre": "Bootstrap",
+        "descripcion": "Framework de CSS para diseño responsivo",
+        "icono": "bootstrap",
+        "imagen": "https://skillicons.dev/icons?i=bootstrap"
+    },
+    {
+        "id": 18,
+        "nombre": "HTML5",
+        "descripcion": "Lenguaje de marcado para estructurar contenido web",
+        "icono": "html5",
+        "imagen": "https://skillicons.dev/icons?i=html"
+    },
+    {
+        "id": 19,
+        "nombre": "CSS3",
+        "descripcion": "Lenguaje de estilos para diseño de páginas web",
+        "icono": "css3",
+        "imagen": "https://skillicons.dev/icons?i=css"
+    },
+    {
+        "id": 20,
+        "nombre": "C#",
+        "descripcion": "Lenguaje de programación de propósito general de Microsoft",
+        "icono": "csharp",
+        "imagen": "https://skillicons.dev/icons?i=cs"
+    }
+]
