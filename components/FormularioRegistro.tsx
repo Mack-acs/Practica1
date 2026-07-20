@@ -1,5 +1,5 @@
 'use client';
-
+import { Eye, EyeOff } from 'lucide-react';
 import { useState } from 'react';
 import {
     Form,
@@ -12,6 +12,8 @@ import {
     ModalBody,
     ModalFooter,
     FormFeedback,
+    InputGroup,
+  InputGroupText,
 } from 'reactstrap';
 
 interface RegistrationFormData {
@@ -84,27 +86,65 @@ export default function FormularioRegistro() {
     const [formData, setFormData] = useState<RegistrationFormData>(initialFormData);
     const [errors, setErrors] = useState<FormErrors>({});
     const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
+    const [touched, setTouched] = useState<Record<string, boolean>>({});
+    const today = new Date().toISOString().split('T')[0];
+    const [showPassword, setShowPassword] = useState<boolean>(false);
+
+    const validateField = (name: string, value: string): string => {
+    const nameRegex = /^[a-zA-ZÀ-ÿ\s]+$/;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    switch (name) {
+        case 'firstName':
+        case 'lastName':
+        if (!value.trim()) return 'Este campo es obligatorio.';
+        if (!nameRegex.test(value)) return 'Este campo solo acepta letras.';
+        return '';
+
+        case 'email':
+        if (!value.trim()) return 'El email es obligatorio.';
+        if (!emailRegex.test(value)) return 'Este campo debe tener formato de correo (ej: nombre@dominio.com).';
+        return '';
+
+        case 'age': {
+        if (!value) return 'La edad es obligatoria.';
+        if (!/^\d+$/.test(value)) return 'Este campo solo acepta números.';
+        const ageNumber = Number(value);
+        if (ageNumber <= 0) return 'La edad debe ser mayor a 0.';
+        if (ageNumber > 100) return 'La edad no puede ser mayor a 100.';
+        return '';
+        }
+
+        case 'registrationDate':
+        if (!value) return 'La fecha de registro es obligatoria.';
+        if (value < today) return 'Este campo no acepta fechas anteriores a hoy.';
+        return '';
+
+        default:
+        return '';
+    }
+    };
 
     const handleInputChange = (
-        event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
     ) => {
-        const { name, value } = event.target;
-        setFormData((previousData) => ({
-            ...previousData,
-            [name]: name === 'age' ? Number(value) : value,
-        }));
-    };
-    const handleTextOnlyChange = (
-        event: React.ChangeEvent<HTMLInputElement>
-    ) => {
-        const { name, value } = event.target;
-        const filteredValue = value.replace(/[^a-zA-ZÀ-ÿ\s]/g, '');
-        setFormData((previousData) => ({
-        ...previousData,
-        [name]: filteredValue,
-        }));
-    };
+    const { name, value } = event.target;
 
+    setFormData((previousData) => ({
+        ...previousData,
+        [name]: name === 'age' ? Number(value.replace(/[^0-9]/g, '')) || 0 : value,
+    }));
+
+    setErrors((previousErrors) => ({
+        ...previousErrors,
+        [name]: validateField(name, value),
+    }));
+
+    setTouched((previousTouched) => ({
+        ...previousTouched,
+        [name]: true,
+    }));
+    };
     const handleGenderChange = (isMale: boolean) => {
         setFormData((previousData) => ({ ...previousData, isMale }));
     };
@@ -118,30 +158,52 @@ export default function FormularioRegistro() {
     };
 
     const validateForm = (): boolean => {
-        const newErrors: FormErrors = {};
+    const newErrors: FormErrors = {};
+    const nameRegex = /^[a-zA-ZÀ-ÿ\s]+$/;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-        if (!formData.firstName.trim()) newErrors.firstName = 'El nombre es obligatorio.';
-        if (!formData.lastName.trim()) newErrors.lastName = 'El apellido es obligatorio.';
-        if (!formData.email.trim()) {
-            newErrors.email = 'El email es obligatorio.';
-        } else if (!/^\S+@\S+\.\S+$/.test(formData.email)) {
-            newErrors.email = 'Ingresa un email válido.';
-        }
-        if (!formData.password.trim()) {
-            newErrors.password = 'La contraseña es obligatoria.';
-        } else if (formData.password.length < 4) {
-            newErrors.password = 'Debe tener al menos 4 caracteres.';
-        }
-        if (!formData.age || formData.age <= 0) {
-            newErrors.age = 'La edad debe ser mayor a 0.';
-        } else if (formData.age > 120) {
-            newErrors.age = 'Ingresa una edad válida.';
-        }
-        if (!formData.role) newErrors.role = 'Selecciona un rol.';
-        if (!formData.registrationDate) newErrors.registrationDate = 'La fecha de registro es obligatoria.';
+    if (!formData.firstName.trim()) {
+        newErrors.firstName = 'El nombre es obligatorio.';
+    } else if (!nameRegex.test(formData.firstName)) {
+        newErrors.firstName = 'El nombre solo debe contener letras.';
+    }
 
-        setErrors(newErrors);
-        return Object.keys(newErrors).length === 0;
+    if (!formData.lastName.trim()) {
+        newErrors.lastName = 'El apellido es obligatorio.';
+    } else if (!nameRegex.test(formData.lastName)) {
+        newErrors.lastName = 'El apellido solo debe contener letras.';
+    }
+
+    if (!formData.email.trim()) {
+        newErrors.email = 'El email es obligatorio.';
+    } else if (!emailRegex.test(formData.email)) {
+        newErrors.email = 'Ingresa un email válido.';
+    }
+
+    if (!formData.password.trim()) {
+        newErrors.password = 'La contraseña es obligatoria.';
+    } else if (formData.password.length < 4) {
+        newErrors.password = 'Debe tener al menos 4 caracteres.';
+    }
+
+    if (!formData.age || formData.age <= 0) {
+        newErrors.age = 'La edad debe ser mayor a 0.';
+    } else if (formData.age > 100) {
+        newErrors.age = 'La edad no puede ser mayor a 100.';
+    }
+
+    if (!formData.role) {
+        newErrors.role = 'Selecciona un rol.';
+    }
+
+    if (!formData.registrationDate) {
+        newErrors.registrationDate = 'La fecha de registro es obligatoria.';
+    } else if (formData.registrationDate < today) {
+        newErrors.registrationDate = 'La fecha no puede ser anterior a hoy.';
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
     };
 
     const toggleModal = () => {
@@ -152,6 +214,7 @@ export default function FormularioRegistro() {
     const handleReset = () => {
         setFormData(initialFormData);
         setErrors({});
+        setTouched({});
     };
 
     return (
@@ -166,9 +229,10 @@ export default function FormularioRegistro() {
                             name="firstName"
                             type="text"
                             value={formData.firstName}
-                            onChange={handleTextOnlyChange}
+                            onChange={handleInputChange}
                             placeholder="Escribe tu nombre"
-                            invalid={!!errors.firstName}
+                            valid={touched.firstName && !errors.firstName}
+                            invalid={touched.firstName && !!errors.firstName}
                             className="registro-input"
                             style={inputStyle}
                         />
@@ -182,9 +246,10 @@ export default function FormularioRegistro() {
                             name="lastName"
                             type="text"
                             value={formData.lastName}
-                            onChange={handleTextOnlyChange}
+                            onChange={handleInputChange}
                             placeholder="Escribe tu apellido"
-                            invalid={!!errors.lastName}
+                            valid={touched.lastName && !errors.lastName}
+                            invalid={touched.lastName && !!errors.lastName}
                             className="registro-input"
                             style={inputStyle}
                         />
@@ -200,7 +265,8 @@ export default function FormularioRegistro() {
                             value={formData.email}
                             onChange={handleInputChange}
                             placeholder="correo@ejemplo.com"
-                            invalid={!!errors.email}
+                            valid={touched.email && !errors.email}
+                            invalid={touched.email && !!errors.email}
                             className="registro-input"
                             style={inputStyle}
                         />
@@ -209,18 +275,31 @@ export default function FormularioRegistro() {
 
                     <FormGroup style={fieldGroupStyle}>
                         <Label for="password" style={labelStyle}>Contraseña</Label>
-                        <Input
+                        <InputGroup>
+                            <Input
                             id="password"
                             name="password"
-                            type="password"
+                            type={showPassword ? 'text' : 'password'}
                             value={formData.password}
                             onChange={handleInputChange}
                             placeholder="••••••••"
                             invalid={!!errors.password}
                             className="registro-input"
                             style={inputStyle}
-                        />
-                        <FormFeedback>{errors.password}</FormFeedback>
+                            />
+                            <InputGroupText
+                            onClick={() => setShowPassword((previous) => !previous)}
+                            style={{
+                                backgroundColor: '#1e293b',
+                                border: '1px solid #334155',
+                                color: '#94a3b8',
+                                cursor: 'pointer',
+                            }}
+                            >
+                            {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                        </InputGroupText>
+                    </InputGroup>
+                    <FormFeedback>{errors.password}</FormFeedback>
                     </FormGroup>
 
                     <FormGroup style={fieldGroupStyle}>
@@ -232,8 +311,9 @@ export default function FormularioRegistro() {
                             value={formData.age}
                             onChange={handleInputChange}
                             min={1}
-                            max={120}
-                            invalid={!!errors.age}
+                            max={100}
+                            valid={touched.age && !errors.age}
+                            invalid={touched.age && !!errors.age}
                             className="registro-input"
                             style={inputStyle}
                         />
@@ -318,7 +398,9 @@ export default function FormularioRegistro() {
                             type="date"
                             value={formData.registrationDate}
                             onChange={handleInputChange}
-                            invalid={!!errors.registrationDate}
+                            min={today}
+                            valid={touched.registrationDate && !errors.registrationDate}
+                            invalid={touched.registrationDate && !!errors.registrationDate}
                             className="registro-input"
                             style={inputStyle}
                         />
