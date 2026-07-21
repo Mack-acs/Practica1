@@ -48,36 +48,41 @@ export default function Home() {
 
       <hr className="w-full max-w-md border-slate-700 my-2" />
 
+      {/* --- PRÁCTICA 2 --- */}
+
       <h1 className="text-3xl font-bold text-slate-400 mb-2">
         Práctica #2
       </h1>
 
-      {/* --- PRÁCTICA 2 --- */}
       <Contador />
       <CambiadorImg />
       <BotonFondo fondo={fondo} alternarFondo={alternarFondo} />
 
       <hr className="w-full max-w-md border-slate-700 my-2" />
 
+      {/* --- PRÁCTICA 3 --- */}
+
       <h1 className="text-3xl font-bold text-slate-400 mb-2">
         Práctica #3
       </h1>
 
-      {/* --- PRÁCTICA 3 --- */}
       <BotonToast />
       <BotonModal />
       <MiCarousel />
 
       <hr className="w-full max-w-md border-slate-700 my-2" />
 
+      {/* --- PRÁCTICA 4 --- */}
+
       <h1 className="text-3xl font-bold text-slate-400 mb-2">
         Práctica #4
       </h1>
 
-      {/* --- PRÁCTICA 4 --- */}
       <TablaTecnologias />
 
       <hr className="w-full max-w-md border-slate-700 my-2" />
+
+      {/* --- PRÁCTICA 5 --- */}
 
       <h1 className="text-3xl font-bold text-slate-400 mb-2">
         Práctica #5
@@ -85,8 +90,6 @@ export default function Home() {
       <h3 className="text-lg font-semibold text-slate-300 mb-4 text-center">
         Fomulario Tipos de Campos
       </h3>
-
-      {/* --- PRÁCTICA 5 --- */}
 
       <div className="w-full max-w-lg">
         <FormularioRegistro />

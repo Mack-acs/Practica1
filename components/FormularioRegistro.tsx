@@ -283,7 +283,8 @@ export default function FormularioRegistro() {
                             value={formData.password}
                             onChange={handleInputChange}
                             placeholder="••••••••"
-                            invalid={!!errors.password}
+                            valid={touched.password && !errors.password}
+                            invalid={touched.password && !!errors.password}
                             className="registro-input"
                             style={inputStyle}
                             />
