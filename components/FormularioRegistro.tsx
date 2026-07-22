@@ -70,13 +70,6 @@ const labelStyle: React.CSSProperties = {
     letterSpacing: '0.03em',
 };
 
-const inputStyle: React.CSSProperties = {
-    backgroundColor: '#1e293b',
-    border: '1px solid #334155',
-    color: '#f1f5f9',
-    borderRadius: '0.5rem',
-    padding: '0.6rem 0.9rem',
-};
 
 const fieldGroupStyle: React.CSSProperties = { marginBottom: '1.5rem' };
 
@@ -234,7 +227,6 @@ export default function FormularioRegistro() {
                             valid={touched.firstName && !errors.firstName}
                             invalid={touched.firstName && !!errors.firstName}
                             className="registro-input"
-                            style={inputStyle}
                         />
                         <FormFeedback>{errors.firstName}</FormFeedback>
                     </FormGroup>
@@ -251,7 +243,6 @@ export default function FormularioRegistro() {
                             valid={touched.lastName && !errors.lastName}
                             invalid={touched.lastName && !!errors.lastName}
                             className="registro-input"
-                            style={inputStyle}
                         />
                         <FormFeedback>{errors.lastName}</FormFeedback>
                     </FormGroup>
@@ -268,7 +259,6 @@ export default function FormularioRegistro() {
                             valid={touched.email && !errors.email}
                             invalid={touched.email && !!errors.email}
                             className="registro-input"
-                            style={inputStyle}
                         />
                         <FormFeedback>{errors.email}</FormFeedback>
                     </FormGroup>
@@ -286,7 +276,6 @@ export default function FormularioRegistro() {
                             valid={touched.password && !errors.password}
                             invalid={touched.password && !!errors.password}
                             className="registro-input"
-                            style={inputStyle}
                             />
                             <InputGroupText
                             onClick={() => setShowPassword((previous) => !previous)}
@@ -309,14 +298,14 @@ export default function FormularioRegistro() {
                             id="age"
                             name="age"
                             type="number"
-                            value={formData.age}
+                            value={formData.age === 0 ? '' : formData.age}
                             onChange={handleInputChange}
+                            onWheel={(e) => (e.target as HTMLInputElement).blur()}
                             min={1}
                             max={100}
                             valid={touched.age && !errors.age}
                             invalid={touched.age && !!errors.age}
                             className="registro-input"
-                            style={inputStyle}
                         />
                         <FormFeedback>{errors.age}</FormFeedback>
                     </FormGroup>
@@ -353,7 +342,6 @@ export default function FormularioRegistro() {
                             onChange={handleInputChange}
                             invalid={!!errors.role}
                             className="registro-input"
-                            style={inputStyle}
                         >
                             <option value="">Selecciona un rol</option>
                             <option value="admin">Administrador</option>
@@ -387,7 +375,6 @@ export default function FormularioRegistro() {
                             placeholder="Escribe alguna nota adicional"
                             rows={3}
                             className="registro-input"
-                            style={inputStyle}
                         />
                     </FormGroup>
 
@@ -403,7 +390,6 @@ export default function FormularioRegistro() {
                             valid={touched.registrationDate && !errors.registrationDate}
                             invalid={touched.registrationDate && !!errors.registrationDate}
                             className="registro-input"
-                            style={inputStyle}
                         />
                         <FormFeedback>{errors.registrationDate}</FormFeedback>
                     </FormGroup>
@@ -436,19 +422,7 @@ export default function FormularioRegistro() {
                     </div>
                 </Form>
             </div>
-            <style jsx global>{`
-            .registro-input::placeholder {
-                color: #64748b;
-                opacity: 1;
-            }
-            .registro-input:focus {
-                border-color: #10b981 !important;
-                box-shadow: 0 0 0 0.2rem rgba(16, 185, 129, 0.25) !important;
-                background-color: #1e293b !important;
-                color: #f1f5f9 !important;
-            }
-        `}</style>
-
+            
             <Modal isOpen={isModalOpen} toggle={toggleModal} centered contentClassName="border-0">
                 <div style={{ backgroundColor: '#0f172a', borderRadius: '0.5rem' }}>
                     <ModalHeader

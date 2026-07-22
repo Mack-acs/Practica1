@@ -29,3 +29,33 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.registro-input {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    color: #f1f5f9;
+    border-radius: 0.5rem;
+    padding: 0.6rem 0.9rem;
+}
+
+.registro-input::placeholder {
+    color: #64748b;
+    opacity: 1;
+}
+
+.registro-input:focus {
+    border-color: #10b981 !important;
+    box-shadow: 0 0 0 0.2rem rgba(16, 185, 129, 0.25) !important;
+    background-color: #1e293b !important;
+    color: #f1f5f9 !important;
+}
+
+.registro-input:-webkit-autofill,
+.registro-input:-webkit-autofill:hover,
+.registro-input:-webkit-autofill:focus,
+.registro-input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #1e293b inset !important;
+    -webkit-text-fill-color: #f1f5f9 !important;
+    caret-color: #f1f5f9;
+    transition: background-color 9999s ease-in-out 0s;
+}
