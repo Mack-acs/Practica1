@@ -19,7 +19,18 @@ export default function BotonModal() {
                 Abrir Modal
             </Button>
 
-            <Modal show={openModal} size="md" popup>
+            <Modal
+                    show={openModal}
+                    size="md"
+                    popup
+                    onClose={() => setOpenModal(false)}
+                    theme={{
+                        content: {
+                            inner: "relative flex max-h-[90dvh] flex-col rounded-lg bg-slate-800 shadow",
+                        },
+                    }}
+                    
+                > 
                 <ModalBody>
                     <div className="text-center">
                         <HiOutlineExclamationCircle className="mx-auto mb-4 h-14 w-14 text-slate-400" />
@@ -35,6 +46,7 @@ export default function BotonModal() {
                             </Button>
                         </div>
                     </div>
+                
                 </ModalBody>
             </Modal>
         </div>

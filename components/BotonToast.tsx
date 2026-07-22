@@ -2,8 +2,7 @@
 
 import { useState } from 'react';
 import { Button, Toast } from 'flowbite-react';
-import { HiInformationCircle, HiX } from 'react-icons/hi'; // Agregamos el icono de cerrar "HiX"
-
+import { HiInformationCircle, HiX } from 'react-icons/hi';
 
 export default function BotonToast() {
     const [showToast, setShowToast] = useState<boolean>(false);
@@ -21,20 +20,19 @@ export default function BotonToast() {
             </Button>
 
             {showToast && (
-                <div className="fixed bottom-150 right-5 z-50 animate-fade-in">
-                    <Toast>
-                        <div className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-cyan-100 text-cyan-500 dark:bg-cyan-900 dark:text-cyan-300">
+                <div className="fixed bottom-5 right-5 z-50 animate-fade-in">
+                    <Toast className="bg-slate-800 text-slate-100">
+                        <div className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-cyan-900 text-cyan-300">
                             <HiInformationCircle className="h-5 w-5" />
                         </div>
 
-                        <div className="ml-3 text-sm font-normal text-slate-700 dark:text-slate-300">
+                        <div className="ml-3 text-sm font-normal text-slate-300">
                             ¡Éxito! Toast de la Práctica 3 activo.
                         </div>
 
-                        {/* Creamos nuestro propio botón de cerrar manual */}
                         <button
                             onClick={() => setShowToast(false)}
-                            className="ml-auto -mx-1.5 -my-1.5 bg-transparent text-slate-400 hover:text-slate-900 rounded-lg p-1.5 hover:bg-slate-100 inline-flex h-8 w-8 dark:hover:text-white dark:hover:bg-slate-700 transition-colors"
+                            className="ml-auto -mx-1.5 -my-1.5 bg-transparent text-slate-400 hover:text-white rounded-lg p-1.5 hover:bg-slate-700 inline-flex h-8 w-8 transition-colors"
                             aria-label="Close"
                         >
                             <HiX className="h-5 w-5" />
