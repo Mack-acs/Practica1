@@ -91,7 +91,7 @@ export default function Home() {
         Fomulario Tipos de Campos
       </h3>
 
-      <div className="w-full max-w-lg">
+      <div className="w-full max-w-5xl">
         <FormularioRegistro />
       </div>
 
