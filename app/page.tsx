@@ -13,6 +13,7 @@ import BotonModal from '@/components/BotonModal';
 import MiCarousel from '@/components/MiCarousel';
 import TablaTecnologias from '@/components/TablaTecnologia';
 import FormularioRegistro from '@/components/FormularioRegistro';
+import BotonConsultarUsuario from '@/components/BotonConsultarUsuario';
 
 export default function Home() {
   const [fondo, setFondo] = useState<string>('bg-slate-900');
@@ -82,10 +83,10 @@ export default function Home() {
 
       <hr className="w-full max-w-md border-slate-700 my-2" />
 
-      {/* --- PRÁCTICA 5 --- */}
+      {/* --- PRÁCTICA 5, 6 y 7 --- */}
 
       <h1 className="text-3xl font-bold text-slate-400 mb-2">
-        Práctica #5
+        Práctica 5, 6 y 7
       </h1>
       <h3 className="text-lg font-semibold text-slate-300 mb-4 text-center">
         Fomulario Tipos de Campos
@@ -94,7 +95,20 @@ export default function Home() {
       <div className="w-full max-w-5xl">
         <FormularioRegistro />
       </div>
+      <hr className="w-full max-w-md border-slate-700 my-2" />
 
+      {/* --- PRÁCTICA 8 --- */}
+
+      <h1 className="text-3xl font-bold text-slate-400 mb-2">
+        Práctica #8
+      </h1>
+      <h3 className="text-lg font-semibold text-slate-300 mb-4 text-center">
+        Consumo de API con Fetch
+      </h3>
+
+      <div className="w-full max-w-lg">
+        <BotonConsultarUsuario />
+      </div>
     </main>
   );
 }
