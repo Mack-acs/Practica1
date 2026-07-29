@@ -15,14 +15,6 @@ export default function ModalDetalleRegistro({ isOpen, onClose, formData }: Moda
         <ModalHeader
           toggle={onClose}
           style={{ backgroundColor: '#0f172a', color: '#6ee7b7', borderBottom: '1px solid #1e293b' }}
-          close={
-            <button
-              onClick={onClose}
-              style={{ background: 'none', border: 'none', color: '#94a3b8', fontSize: '1.25rem' }}
-            >
-              ×
-            </button>
-          }
         >
           Registro Guardado
         </ModalHeader>

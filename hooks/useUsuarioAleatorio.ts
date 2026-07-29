@@ -2,9 +2,6 @@
 import { useState } from 'react';
 import { Usuario } from '@/types/usuario';
 
-const MIN_USER_ID = 1;
-const MAX_USER_ID = 20;
-
 export function useUsuarioAleatorio() {
   const [user, setUser] = useState<Usuario | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -15,15 +12,17 @@ export function useUsuarioAleatorio() {
     setError(null);
 
     try {
-      const randomId = Math.floor(Math.random() * MAX_USER_ID) + MIN_USER_ID;
-      const response = await fetch(`https://fakestoreapi.com/users/${randomId}`);
+      const response = await fetch('https://fakestoreapi.com/users');
 
       if (!response.ok) {
         throw new Error('No se pudo obtener la información del usuario.');
       }
 
-      const data: Usuario = await response.json();
-      setUser(data);
+      const allUsers: Usuario[] = await response.json();
+      const randomIndex = Math.floor(Math.random() * allUsers.length);
+      const randomUser = allUsers[randomIndex];
+
+      setUser(randomUser);
     } catch {
       setError('Ocurrió un error al consultar el API. Intenta de nuevo.');
     } finally {
